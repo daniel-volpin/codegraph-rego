@@ -1,11 +1,11 @@
-FROM maven:3-eclipse-temurin-26@sha256:2bc6924d954a6efefde0a9629228914acf72e4abcdb927b68f19edd1135a0cb1 AS java-parser-build
+FROM maven:3-eclipse-temurin-27@sha256:3d8de45e72f62c97735db13bbae86445966001d5c05c2c8a137d062c5e8379b2 AS java-parser-build
 
 WORKDIR /java-parser
 COPY tools/java-parser/pom.xml tools/java-parser/settings.xml ./
 COPY tools/java-parser/src ./src
 RUN mvn --batch-mode --no-transfer-progress --settings settings.xml package
 
-FROM python:3.14.7-slim-trixie@sha256:cad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6
+FROM python:3.15.1-slim-trixie@sha256:533b0b2f9b5d46fd097091cf826f27902f1d6c3bca714b6dc74551356aa97a51
 
 WORKDIR /app
 
